@@ -1,0 +1,437 @@
+/* Importação da fonte do Google Fonts (Montserrat) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+:root {
+    --primary-color: #1DB954; /* Verde Spotify */
+    --secondary-color: #FFFFFF; /* Branco */
+    --background-color-dark: #0A0A0A; 
+    --background-color-medium: #121212; 
+    --text-color-light: #B3B3B3; 
+    --accent-blue: #00A9E0; 
+    --accent-red: #FF5733; 
+    --spotlight-green: rgba(29, 185, 84, 0.6); 
+    --gift-color: #FFD700; /* Dourado */
+
+    /* DEFINIÇÃO DE ALTURA BASE PARA RESPONSIVIDADE */
+    --slide-height: 100vh;
+}
+
+/* AJUSTE DE ALTURA PARA COMPATIBILIDADE MÓVEL */
+@supports (height: 100dvh) {
+    :root {
+        --slide-height: 100dvh;
+    }
+}
+
+/* Reset básico e aplicação da fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    font-family: 'Montserrat', sans-serif;
+    
+    /* FUNDO PRINCIPAL: PRETO E ANIMADO (Efeito de ondas verdes) */
+    background-color: var(--background-color-dark); 
+    background-image: repeating-linear-gradient(
+        0deg, 
+        rgba(29, 185, 84, 0.05) 0px, 
+        rgba(29, 185, 84, 0.05) 2px, 
+        transparent 2px, 
+        transparent 100px
+    );
+    background-size: 100% 2000px; 
+    animation: background-scroll 60s linear infinite; 
+    
+    color: var(--secondary-color);
+    scroll-behavior: smooth;
+    height: 100%;
+    overflow-x: hidden;
+    position: relative; 
+}
+
+/* Animação que move o background do body */
+@keyframes background-scroll {
+    from { background-position: 0 0; }
+    to { background-position: 0 2000px; } 
+}
+
+
+/* ----------------------------------------------------------------
+   EFEITO LUMINOSO DE FUNDO (Spotlights) - Fixos no background
+---------------------------------------------------------------- */
+.background-spotlight {
+    position: fixed;
+    width: 600px; 
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(200px); 
+    opacity: 0.6; 
+    z-index: -1; 
+    transition: transform 2s ease-out, opacity 1s ease-in-out;
+}
+
+.spotlight-top-left {
+    background: radial-gradient(circle, var(--spotlight-green) 0%, transparent 70%);
+    top: -200px;
+    left: -200px;
+    animation: moveLight1 20s infinite alternate;
+}
+
+.spotlight-bottom-right {
+    background: radial-gradient(circle, rgba(102, 51, 153, 0.5) 0%, transparent 70%);
+    bottom: -250px;
+    right: -250px;
+    animation: moveLight2 25s infinite alternate;
+}
+
+@keyframes moveLight1 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(70px, 70px); }
+}
+
+@keyframes moveLight2 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-90px, -90px); }
+}
+/* ---------------------------------------------------------------- */
+
+
+/* Container principal */
+.wrap-up-container {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Estilo para cada slide/seção */
+.slide {
+    height: var(--slide-height);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+    opacity: 0;
+    /* Transição de entrada aprimorada */
+    transform: translateY(50px) scale(0.98); 
+    transition: opacity 1.5s ease-out, transform 1.5s ease-out; 
+    
+    /* Borda lateral para slides de texto solto */
+    border-left: 5px solid transparent; 
+    transition: all 1.5s ease-out;
+}
+
+/* Estado VISÍVEL e ATIVO */
+.slide.active,
+.slide.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Aplica a borda luminosa aos slides de texto solto */
+.slide.visible:not(.intro):not(.stats-hours):not(.stats-vocab):not(.stats-streak):not(.conclusion-video) {
+    border-left: 5px solid var(--primary-color);
+    box-shadow: -10px 0 20px rgba(29, 185, 84, 0.3); 
+}
+
+
+/* Títulos e sombras - DESKTOP PADRÃO */
+h1 {
+    font-size: 3.5em;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+    text-shadow: 0 0 15px rgba(29, 185, 84, 0.6);
+    letter-spacing: 2px; 
+}
+
+h2 {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.15);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1); 
+    padding-bottom: 10px;
+}
+
+p {
+    font-size: 1.2em;
+    font-weight: 400;
+    color: var(--text-color-light);
+    line-height: 1.5;
+}
+
+.subtitle {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 50px;
+}
+
+.cta {
+    font-size: 1.1em;
+    font-weight: 700;
+    margin-top: 50px;
+    animation: pulse 1.5s infinite;
+}
+
+/* Estilo para as caixas de estatística */
+.stat-box {
+    margin-top: 30px;
+    padding: 30px;
+    border-radius: 15px;
+    background-color: var(--background-color-dark);
+    max-width: 800px;
+    border: 1px solid rgba(29, 185, 84, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    transition: border 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+}
+
+/* Efeito de borda luminosa ao aparecer nas caixas */
+.slide.visible .stat-box {
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 0 40px rgba(29, 185, 84, 0.8); 
+}
+
+
+/* Número principal grande (Horas, Vocabulário) */
+.number {
+    display: block;
+    font-size: 8em;
+    font-weight: 900;
+    color: var(--primary-color);
+    line-height: 1;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(29, 185, 84, 0.8);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2); 
+    text-stroke: 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Trabalhos na Força do Ódio */
+.number-small {
+    font-size: 6em;
+    color: var(--accent-red);
+    text-shadow: 0 0 20px rgba(255, 87, 51, 0.8);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1); 
+    text-stroke: 1px rgba(255, 255, 255, 0.1);
+}
+
+.description {
+    font-size: 1.4em;
+    font-weight: 400;
+}
+
+/* Texto de destaque (Past Perfect, Músicas) */
+.big-text {
+    font-size: 4em;
+    font-weight: 900;
+    color: var(--accent-blue);
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(0, 169, 224, 0.7);
+}
+
+/* Texto Secundário */
+.secondary-description {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--text-color-light);
+    margin-bottom: 10px;
+}
+
+/* Estilo específico para a expressão mais usada */
+.expression-hit {
+    font-style: italic;
+    color: #FFC0CB; /* Rosa */
+    font-size: 5em;
+    text-shadow: 0 0 20px rgba(255, 192, 203, 0.8);
+}
+
+/* Estilo para o número de "Quase Choro" */
+.cry-count {
+    color: #FFD700; /* Amarelo/Dourado */
+    font-size: 3em;
+}
+
+/* Estilo para a seção de Agradecimento (mudança de tom) */
+.stats-thanks {
+    background: linear-gradient(135deg, var(--background-color-medium) 0%, #170A1E 100%);
+}
+.stats-thanks h2 {
+    color: #FF69B4;
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.7);
+}
+
+/* Animação para o CTA (Call to Action) */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+
+/* ----------------------------------------------------------------
+   ESTILOS DOS BOTÕES
+---------------------------------------------------------------- */
+.music-toggle-btn {
+    background-color: var(--primary-color);
+    color: var(--background-color-dark);
+    font-weight: 700;
+    font-size: 1.3em;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.music-toggle-btn:hover {
+    background-color: #1ed760; /* Verde mais claro no hover */
+    transform: scale(1.05);
+}
+
+/* Estilo específico para o botão GIFT */
+#special-gift-button {
+    background-color: var(--gift-color); 
+    color: var(--background-color-dark);
+    font-size: 1.5em;
+    padding: 20px 40px;
+    animation: pulse 1.5s infinite; 
+    margin-top: 20px;
+}
+#special-gift-button:hover {
+    background-color: gold;
+}
+
+/* Quando o botão de presente for clicado, ele desaparece */
+#special-gift-button.clicked {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+    pointer-events: none;
+}
+
+
+/* ----------------------------------------------------------------
+   ESTILOS DE MÍDIA (VIMEO EMBED)
+---------------------------------------------------------------- */
+.slide.conclusion-video {
+    position: relative;
+    background-color: var(--background-color-dark);
+    justify-content: center;
+    align-items: center;
+    min-height: var(--slide-height); /* Usando a variável de altura */
+    overflow: hidden; 
+}
+
+/* Garante que o iframe (que agora é #final-video) cubra toda a seção */
+#final-video { 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: block; 
+}
+
+/* Classe para esconder o iframe até que o botão seja clicado */
+.hidden-video {
+    opacity: 0;
+    pointer-events: none; 
+    transition: opacity 1.5s ease-in-out;
+}
+
+/* Classe que será adicionada pelo JS para mostrar o iframe */
+.show-video {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.video-overlay {
+    position: relative;
+    z-index: 2; 
+    background: rgba(0, 0, 0, 0.75); 
+    padding: 30px 40px;
+    border-radius: 15px;
+    max-width: 90%;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 1.0); 
+}
+
+.video-overlay h2 {
+    color: #FFD700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+.hidden-cta {
+    opacity: 0;
+    transition: opacity 2s ease-in;
+}
+
+.video-overlay.revealed .hidden-cta {
+    opacity: 1;
+    display: block; 
+}
+
+/* ----------------------------------------------------------------
+   AJUSTES PARA DISPOSITIVOS MÓVEIS (Telas < 768px)
+---------------------------------------------------------------- */
+@media (max-width: 768px) {
+    
+    .slide {
+        padding: 30px 15px; 
+    }
+
+    h1 {
+        font-size: 2.2em; 
+        letter-spacing: 1px;
+    }
+
+    h2 {
+        font-size: 1.8em; 
+        margin-bottom: 20px;
+    }
+
+    .subtitle {
+        font-size: 1.2em;
+        margin-bottom: 30px;
+    }
+
+    p, .description, .secondary-description {
+        font-size: 1em; 
+    }
+    
+    .music-toggle-btn, #special-gift-button {
+        font-size: 1em;
+        padding: 12px 25px;
+    }
+
+    /* Reduz o tamanho de TODOS os números e destaques */
+    .number {
+        font-size: 4em;
+    }
+
+    .number-small {
+        font-size: 3.5em;
+    }
+
+    .big-text {
+        font-size: 2.5em;
+    }
+
+    .expression-hit {
+        font-size: 3.5em;
+    }
+
+    .cry-count {
+        font-size: 2em;
+    }
+
+    .stat-box {
+        padding: 20px; 
+    }
+}
