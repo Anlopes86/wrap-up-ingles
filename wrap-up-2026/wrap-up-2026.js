@@ -13,18 +13,29 @@ document.addEventListener('DOMContentLoaded', () => {
   let current = 0;
   const counted = new WeakSet();
 
-  const animateCount = (element) => {
+  const animateCount = (element, duration = 1050) => new Promise((resolve) => {
     const target = Number(element.dataset.target);
-    const duration = 1050;
     const start = performance.now();
     const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       element.textContent = Math.round(target * eased).toLocaleString('pt-BR');
       if (progress < 1) requestAnimationFrame(tick);
+      else resolve();
     };
     requestAnimationFrame(tick);
-  };
+  });
+
+  document.querySelectorAll('.reveal').forEach((group) => {
+    const items = group.querySelectorAll('h1, h2, p, a, button, .count-up, .badge-row, .trip-count, .homework-ticket, .perfect-card, .signoff, .video-placeholder-label');
+    let order = 0;
+    items.forEach((item) => {
+      if (item.closest('.reveal') !== group) return;
+      item.classList.add('text-stagger');
+      item.style.setProperty('--stagger-delay', `${Math.min(order * 130, 780)}ms`);
+      order += 1;
+    });
+  });
 
   const showPanel = (index) => {
     current = Math.max(0, Math.min(index, panels.length - 1));
@@ -40,8 +51,19 @@ document.addEventListener('DOMContentLoaded', () => {
     panels[index].classList.add('is-current');
     panels[index].querySelectorAll('.count-up').forEach((el) => {
       if (!counted.has(el)) {
-        animateCount(el);
         counted.add(el);
+        const expressionTotal = panels[index].id === 'expressoes' && el.classList.contains('giant-number');
+        const startCount = async () => {
+          if (expressionTotal) panels[index].classList.add('is-counting');
+          await animateCount(el, expressionTotal ? 1700 : 1050);
+          if (expressionTotal) {
+            panels[index].classList.remove('is-counting');
+            window.setTimeout(() => panels[index].classList.add('count-complete'), 140);
+          }
+        };
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const delay = reducedMotion ? 0 : Number.parseInt(getComputedStyle(el).getPropertyValue('--stagger-delay'), 10) || 0;
+        window.setTimeout(startCount, delay);
       }
     });
   };
