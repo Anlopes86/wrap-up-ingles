@@ -1,128 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seu Inglês Wrap-Up 2025!</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151c">
+  <title>Wrap-Ups de Inglês</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", sans-serif; background: #10151c; color: #f1f0ea; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 28px; background: radial-gradient(ellipse at 20% 20%, rgba(140,228,229,.12), transparent 36%), radial-gradient(ellipse at 82% 80%, rgba(213,255,103,.09), transparent 32%), #10151c; }
+    main { width: min(100%, 760px); }
+    .eyebrow { color: #d5ff67; font-size: .72rem; font-weight: 700; letter-spacing: .2em; }
+    h1 { margin: 14px 0 12px; font-size: clamp(2.6rem, 7vw, 5rem); line-height: .98; letter-spacing: -.06em; }
+    .intro { color: #aab4bb; line-height: 1.6; }
+    .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 34px; }
+    .card { display: block; padding: 24px; border: 1px solid rgba(255,255,255,.15); border-radius: 16px; color: inherit; background: rgba(255,255,255,.04); text-decoration: none; transition: transform .2s, border-color .2s, background .2s; }
+    .card:hover { transform: translateY(-4px); border-color: #d5ff67; background: rgba(255,255,255,.08); }
+    .year { color: #d5ff67; font-size: .75rem; letter-spacing: .16em; }
+    .card h2 { margin: 10px 0 8px; font-size: 1.55rem; }
+    .card p { margin: 0; color: #aab4bb; font-size: .9rem; line-height: 1.5; }
+  </style>
 </head>
 <body>
-
-        <audio id="background-music" loop>
-        <source src="fundo.mp3" type="audio/mpeg"> 
-        Seu navegador não suporta a tag de áudio.
-    </audio>
-
-        <div class="background-spotlight spotlight-top-left"></div>
-    <div class="background-spotlight spotlight-bottom-right"></div>
-    
-    <main class="wrap-up-container">
-
-                <section class="slide intro active" data-slide="1">
-            <h1>🎶 Welcome Lu! 🎶</h1>
-            <h1>🎶 To your English Wrap-Up of 2025 🎶</h1>
-            <p class="subtitle">O seu ano de estudo, em numbers (e memes!)</p>
-            <button id="play-button" class="music-toggle-btn">🔊 Turn on the music and  enjoy</button>
-            <p class="cta">Scroll to continue!</p>
-        </section>
-
-                <section class="slide stats-hours" data-slide="2">
-            <h2>🏆 O Recorde do Ano</h2>
-            <div class="stat-box">
-                <span class="number count-up" data-target="20">0</span>
-                <p class="description">horas de foco total.</p> 
-                <p>Isso é mais tempo que a trilogia completa de "The Lord of The Rings"!</p>
-            </div>
-        </section>
-
-                <section class="slide stats-vocab" data-slide="3">
-            <h2>✨ A Feiticeira do Vocabulário</h2>
-            <div class="stat-box">
-                <span class="number count-up" data-target="150">0</span>
-                <p class="description">expressões e palavras novas.</p> 
-                <p>Seu cérebro agora is a fucking dictionary!</p>
-            </div>
-        </section>
-        
-                <section class="slide stats-streak" data-slide="4">
-            <h2>🧘 A Mestre do Foco (e da Logística)</h2>
-            <div class="stat-box">
-                <span class="number streak-number count-up" data-target="6">0</span>
-                <p class="description">semanas de aula consecutivas without any trip scheduled.</p> 
-                <p>Você manteve a consistência (e provou ter adquirido uma disciplina Japonesa)! 🥷</p>
-            </div>
-        </section>
-
-                <section class="slide stats-frequent" data-slide="5">
-            <h2>😅 A gramática "Mais Tocada"</h2>
-            <p class="big-text">"Present Perfect"</p>
-            <p class="description">Parece que você e o Present Perfect tiveram um relacionamento de 'love and hate' this year!</p>
-            <p class="description">Mas o teacher te entende. Por que não existir apenas o Simple past??</p>
-        </section>
-        
-                <section class="slide stats-homework" data-slide="6">
-            <h2>😤 Homeworks: Dados e Entregues</h2>
-            <p class="big-text number-small count-up" data-target="20">0</p>
-            <p class="secondary-description">trabalhos de casa entregues no total.</p>
-            <p class="description">Deste total, 18 foram feitos na força do ódio. O resultado foi nota 10. The motivation? A mistery.</p>
-        </section>
-
-                <section class="slide stats-songs" data-slide="7">
-            <h2>🎧 A DJ da Fluência</h2>
-            <p class="big-text song-count count-up" data-target="60">0</p>
-            <p class="description">músicas ouvidas em aula.</p> 
-            <p>You are ready to be the DJ of your next party (e entender todas as letras)!</p>
-        </section>
-
-                <section class="slide stats-emotions" data-slide="8">
-            <h2>😂 O Plot Twist Emocional</h2>
-            <p class="secondary-description emotion-subtitle">Number of laughs:</p>
-            <p class="big-text emotion-count count-up" data-target="315">0</p>
-            <p class="secondary-description emotion-subtitle">Almost cry:</p>
-            <p class="number cry-count count-up" data-target="1">0</p>
-            <p class="description">Tivemos altos e baixos, mas a alegria prevaleceu!</p> 
-            <p>(E sim, esse número de risadas foi registrado em aula).</p>
-        </section>
-
-                <section class="slide stats-expression" data-slide="9">
-            <h2>🗣️ A Expressão Hit do Ano</h2>
-            <p class="big-text expression-hit">"I need a coffee"</p>
-    Uma frase universalmente compreendida (e muito necessária!).</p>
-            <p class="description">Registrada <strong>45 vezes</strong> nos momentos cruciais de estudo. 
-                    </section>
-        
-                <section class="slide stats-thanks" data-slide="10">
-            <h2>💖 Muito obrigado!</h2>
-            <p class="big-text">From the bottom of my heart</p>
-            <p class="description">Por confiar e ter sido a primeira aluna a acreditar nessa minha loucura de criar um método próprio. 
-            <p>Já te disse uma vez e não canso de repetir: passar essa hora contigo é um enorme prazer e privilégio!</p>
-        </section>
-
-                <section class="slide conclusion-video" data-slide="11">
-            <div id="video-content" class="video-container">
-                
-                <iframe id="final-video"
-                        src="https://player.vimeo.com/video/1145018340?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=0&amp;loop=1&amp;muted=1"
-                        frameborder="0" 
-                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" 
-                        referrerpolicy="strict-origin-when-cross-origin" 
-                        class="hidden-video"
-                        allowfullscreen>
-                </iframe>
-                
-                <div class="video-overlay">
-                    <h2>🚀 Next level unlocked</h2>
-                    <p>Parabéns! Você foi um a-hazo em 2025!</p>
-                    <button id="special-gift-button" class="music-toggle-btn">🎁 SPECIAL GIFT 🎁</button>
-                    <p class="final-cta hidden-cta">Keep up the good work, the world is waiting to listen to you!</p>
-                </div>
-            </div>
-            <script src="https://player.vimeo.com/api/player.js"></script>
-        </section>
-
-    </main>
-
-    <script src="script.js"></script>
+  <main>
+    <p class="eyebrow">PROJETO · WRAP-UPS</p>
+    <h1>Escolha uma edição.</h1>
+    <p class="intro">As versões de cada ano estão organizadas em suas próprias pastas.</p>
+    <nav class="versions" aria-label="Edições disponíveis">
+      <a class="card" href="wrap-up-2025/index.html">
+        <span class="year">EDIÇÃO ANTERIOR</span>
+        <h2>Wrap-Up 2025</h2>
+        <p>A página original, com seus arquivos de áudio e vídeo.</p>
+      </a>
+      <a class="card" href="wrap-up-2026/index.html">
+        <span class="year">EDIÇÃO ATUAL</span>
+        <h2>Wrap-Up 2026</h2>
+        <p>A versão interativa atualizada para a Lu.</p>
+      </a>
+    </nav>
+  </main>
 </body>
 </html>
