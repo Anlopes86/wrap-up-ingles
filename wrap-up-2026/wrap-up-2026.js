@@ -6,6 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const next = document.getElementById('next-panel');
   const music = document.getElementById('background-music');
   const soundToggle = document.getElementById('sound-toggle');
+  const surpriseVideo = document.getElementById('surprise-video');
+  const surprisePlaceholder = document.getElementById('video-placeholder');
+  const surpriseLaunch = document.getElementById('video-launch');
+  const videoNote = document.getElementById('video-note');
   let current = 0;
   const counted = new WeakSet();
 
@@ -82,6 +86,31 @@ document.addEventListener('DOMContentLoaded', () => {
       soundToggle.querySelector('.sound-label').textContent = 'Ativar música';
     }
   });
+
+  surpriseLaunch.addEventListener('click', async () => {
+    music.pause();
+    soundToggle.setAttribute('aria-pressed', 'false');
+    soundToggle.setAttribute('aria-label', 'A trilha está no vídeo');
+    soundToggle.querySelector('.sound-label').textContent = 'Som no vídeo';
+    surprisePlaceholder.hidden = true;
+    videoNote.hidden = true;
+    surpriseVideo.hidden = false;
+    try {
+      await surpriseVideo.play();
+    } catch {
+      surpriseVideo.focus();
+    }
+  });
+
+  surpriseVideo.addEventListener('play', () => { soundToggle.disabled = true; });
+  const restoreMusicToggle = () => {
+    soundToggle.disabled = false;
+    soundToggle.setAttribute('aria-pressed', 'false');
+    soundToggle.setAttribute('aria-label', 'Ligar música');
+    soundToggle.querySelector('.sound-label').textContent = 'Ativar música';
+  };
+  surpriseVideo.addEventListener('pause', restoreMusicToggle);
+  surpriseVideo.addEventListener('ended', restoreMusicToggle);
 
   music.play().then(() => {
     soundToggle.setAttribute('aria-pressed', 'true');
