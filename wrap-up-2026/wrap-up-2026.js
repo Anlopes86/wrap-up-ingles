@@ -26,14 +26,20 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(tick);
   });
 
-  document.querySelectorAll('.reveal').forEach((group) => {
-    const items = group.querySelectorAll('h1, h2, p, a, button, .count-up, .badge-row, .trip-count, .homework-ticket, .perfect-card, .signoff, .video-placeholder-label');
-    let order = 0;
-    items.forEach((item) => {
-      if (item.closest('.reveal') !== group) return;
+  const staggerSelector = [
+    '.section-meta span', '.eyebrow', 'h1', 'h2', 'p', '.primary-link',
+    '.hero-index', '.hero-sticker', '.count-up', '.music-count small',
+    '.orbit-core span', '.orbit-tag', '.expression-side span', '.ticket-label',
+    '.ticket-bottom', '.ticket-stamp', '.perfect-stamp', '.perfect-footer',
+    '.bubble', '.badge-row span', '.trip-count > *', '.travel-footnote',
+    '.pin', '.map-plane', '.doodle', '.signoff', '.final-year', '.video-placeholder-label',
+    '.video-launch', '.video-note', '.replay-button'
+  ].join(', ');
+  panels.forEach((panel) => {
+    const items = panel.querySelectorAll(staggerSelector);
+    items.forEach((item, order) => {
       item.classList.add('text-stagger');
-      item.style.setProperty('--stagger-delay', `${Math.min(order * 130, 780)}ms`);
-      order += 1;
+      item.style.setProperty('--stagger-delay', `${order * 80}ms`);
     });
   });
 
