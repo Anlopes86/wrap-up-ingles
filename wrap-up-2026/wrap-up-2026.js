@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let current = 0;
   const counted = new WeakSet();
 
-  const animateCount = (element, duration = 1050) => new Promise((resolve) => {
+  const animateCount = (element, duration = 2300) => new Promise((resolve) => {
     const target = Number(element.dataset.target);
     const start = performance.now();
     const tick = (now) => {
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const items = panel.querySelectorAll(staggerSelector);
     items.forEach((item, order) => {
       item.classList.add('text-stagger');
-      item.style.setProperty('--stagger-delay', `${Math.min(order * 120, 1440)}ms`);
+      item.style.setProperty('--stagger-delay', `${Math.min(order * 200, 2400)}ms`);
     });
   });
 
@@ -61,10 +61,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const expressionTotal = panels[index].id === 'expressoes' && el.classList.contains('giant-number');
         const startCount = async () => {
           if (expressionTotal) panels[index].classList.add('is-counting');
-          await animateCount(el, expressionTotal ? 1700 : 1050);
+          await animateCount(el, expressionTotal ? 3200 : 2300);
           if (expressionTotal) {
             panels[index].classList.remove('is-counting');
-            window.setTimeout(() => panels[index].classList.add('count-complete'), 140);
+            window.setTimeout(() => panels[index].classList.add('count-complete'), 250);
           }
         };
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
