@@ -10,8 +10,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const surprisePlaceholder = document.getElementById('video-placeholder');
   const surpriseLaunch = document.getElementById('video-launch');
   const videoNote = document.getElementById('video-note');
+  const playTrackerEndpoint = 'https://script.google.com/macros/s/AKfycbyWgGRNYP7hcvm0RB5-De-rJxi1KHM9FOP1gQa360Q7IN_d8tXqMW2CMy_MtlVwuUrS/exec';
   let current = 0;
   const counted = new WeakSet();
+
+  const recordVideoPlay = () => {
+    if (!playTrackerEndpoint) return;
+
+    const target = `play-tracker-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const frame = document.createElement('iframe');
+    frame.name = target;
+    frame.hidden = true;
+    frame.setAttribute('aria-hidden', 'true');
+
+    const form = document.createElement('form');
+    form.action = playTrackerEndpoint;
+    form.method = 'POST';
+    form.target = target;
+    form.hidden = true;
+    [['event', 'play'], ['video', 'surprise-2026']].forEach(([name, value]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    });
+
+    document.body.append(frame, form);
+    form.submit();
+    window.setTimeout(() => { frame.remove(); form.remove(); }, 10000);
+  };
 
   const animateCount = (element, duration = 2300) => new Promise((resolve) => {
     const target = Number(element.dataset.target);
@@ -130,7 +158,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  surpriseVideo.addEventListener('play', () => { soundToggle.disabled = true; });
+  surpriseVideo.addEventListener('play', () => {
+    soundToggle.disabled = true;
+    recordVideoPlay();
+  });
   const restoreMusicToggle = () => {
     soundToggle.disabled = false;
     soundToggle.setAttribute('aria-pressed', 'false');
