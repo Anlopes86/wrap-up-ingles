@@ -13,6 +13,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const playTrackerEndpoint = 'https://script.google.com/macros/s/AKfycbyWgGRNYP7hcvm0RB5-De-rJxi1KHM9FOP1gQa360Q7IN_d8tXqMW2CMy_MtlVwuUrS/exec';
   let current = 0;
   const counted = new WeakSet();
+  let introRevealScheduled = false;
+
+  const revealIntro = () => {
+    if (introRevealScheduled || !panels[0]) return;
+    introRevealScheduled = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      panels[0].classList.add('is-visible');
+    }));
+  };
 
   const recordVideoPlay = () => {
     if (!playTrackerEndpoint) return;
@@ -105,12 +114,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        updateNav(panels.indexOf(entry.target));
+        const index = panels.indexOf(entry.target);
+        if (index === 0) revealIntro();
+        else entry.target.classList.add('is-visible');
+        updateNav(index);
       }
     });
   }, { threshold: 0.58 });
   panels.forEach((panel) => observer.observe(panel));
+  revealIntro();
+  updateNav(0);
 
   previous.addEventListener('click', () => showPanel(current - 1));
   next.addEventListener('click', () => showPanel(current + 1));
