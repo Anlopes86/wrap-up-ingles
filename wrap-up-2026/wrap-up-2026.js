@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const items = panel.querySelectorAll(staggerSelector);
     items.forEach((item, order) => {
       item.classList.add('text-stagger');
-      item.style.setProperty('--stagger-delay', `${order * 80}ms`);
+      item.style.setProperty('--stagger-delay', `${Math.min(order * 120, 1440)}ms`);
     });
   });
 
